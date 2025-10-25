@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: flow-db
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - ./db_data:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+    networks:
+      - flowassistant_net
+
+  adminer:
+    image: adminer:latest
+    container_name: flow-adminer
+    restart: unless-stopped
+    environment:
+      - ADMINER_DEFAULT_SERVER=flow-db
+    depends_on:
+      - postgres
+    ports:
+      - "8080:8080"
+    networks:
+      - flowassistant_net
+
+networks:
+  flowassistant_net:
+    external: true

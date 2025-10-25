@@ -1,0 +1,25 @@
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: flow-n8n
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "5678:5678"
+    volumes:
+      - ./n8n_data:/home/node/.n8n
+    depends_on:
+      - wait-db
+    networks:
+      - flowassistant_net
+
+  # pequeño contenedor para esperar a que la DB esté lista
+  wait-db:
+    image: alpine:3.20
+    command: sh -c "apk add --no-cache postgresql-client >/dev/null && until pg_isready -h flow-db -p 5432 -U flow_user; do echo '→ esperando DB...'; sleep 2; done; echo 'DB lista'; sleep 1"
+    networks:
+      - flowassistant_net
+
+networks:
+  flowassistant_net:
+    external: true

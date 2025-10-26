@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Logs / temporales
+*.log
+*.tmp
+
+# Envs
+.env
+flowAssistantRealty-db/.env
+flowAssistantRealty-n8n/.env
+
+# Volúmenes / datos locales
+flowAssistantRealty-db/db_data/
+flowAssistantRealty-n8n/n8n_data/
+
+# Backups grandes (si llegas a generarlos)
+*.sql
+*.dump
